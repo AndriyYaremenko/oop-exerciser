@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "01_classes_and_objects",
+      "title": "Classes & Objects",
+      "lesson": "lessons/01_classes_and_objects.md",
+      "exercises": [
+        {
+          "name": "ex01_first_class",
+          "title": "Your First Class",
+          "path": "exercises/01_classes_and_objects/ex01_first_class.py",
+          "test": "tests/01_classes_and_objects/test_ex01.py",
+          "hints": [
+            "Use the `class` keyword followed by a name and a colon.",
+            "An empty class body needs the `pass` statement as a placeholder.",
+            "The full structure is: `class Dog:\\n    pass`"
+          ]
+        },
+        {
+          "name": "ex02_create_instance",
+          "title": "Create an Instance",
+          "path": "exercises/01_classes_and_objects/ex02_create_instance.py",
+          "test": "tests/01_classes_and_objects/test_ex02.py",
+          "hints": [
+            "You create an instance by calling the class name like a function.",
+            "Store the result in a variable: `my_var = SomeClass()`",
+            "Use `isinstance(my_var, SomeClass)` to verify the type."
+          ]
+        },
+        {
+          "name": "ex03_multiple_instances",
+          "title": "Multiple Instances",
+          "path": "exercises/01_classes_and_objects/ex03_multiple_instances.py",
+          "test": "tests/01_classes_and_objects/test_ex03.py",
+          "hints": [
+            "Create two variables, each calling the class constructor separately.",
+            "`is` checks identity (same object in memory), `==` checks equality. Two separate calls to a constructor produce distinct objects.",
+            "`a = Dog()` and `b = Dog()` gives you two objects where `a is not b` is True."
+          ]
+        },
+        {
+          "name": "ex04_class_docstring",
+          "title": "Class Docstring",
+          "path": "exercises/01_classes_and_objects/ex04_class_docstring.py",
+          "test": "tests/01_classes_and_objects/test_ex04.py",
+          "hints": [
+            "A docstring is a string literal placed as the very first statement in the class body.",
+            "Use triple quotes: `\"\"\"Description of the class.\"\"\"` right after the `class` line.",
+            "Access it with `MyClass.__doc__` or `help(MyClass)`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02_attributes_and_methods",
+      "title": "Attributes & Methods",
+      "lesson": "lessons/02_attributes_and_methods.md",
+      "exercises": [
+        {
+          "name": "ex05_instance_attributes",
+          "title": "Instance Attributes",
+          "path": "exercises/02_attributes_and_methods/ex05_instance_attributes.py",
+          "test": "tests/02_attributes_and_methods/test_ex05.py",
+          "hints": [
+            "You can set attributes on any object using dot notation: `obj.name = \"Fido\"`.",
+            "Each instance keeps its own dictionary of attributes, accessible via `obj.__dict__`.",
+            "Create an instance, then assign attributes like `dog.name = \"Rex\"` and `dog.age = 3`."
+          ]
+        },
+        {
+          "name": "ex06_methods",
+          "title": "Define a Method",
+          "path": "exercises/02_attributes_and_methods/ex06_methods.py",
+          "test": "tests/02_attributes_and_methods/test_ex06.py",
+          "hints": [
+            "A method is a function defined inside a class. Its first parameter must be `self`.",
+            "`self` refers to the instance the method is called on. Use it to access instance attributes.",
+            "`def greet(self):\\n    return f\"Hello, I am {self.name}\"`"
+          ]
+        },
+        {
+          "name": "ex07_method_parameters",
+          "title": "Method with Parameters",
+          "path": "exercises/02_attributes_and_methods/ex07_method_parameters.py",
+          "test": "tests/02_attributes_and_methods/test_ex07.py",
+          "hints": [
+            "Methods can accept additional parameters after `self`, just like regular functions.",
+            "Define it as `def deposit(self, amount):` and use both `self` and `amount` in the body.",
+            "Inside the method, update the instance state: `self.balance += amount`."
+          ]
+        },
+        {
+          "name": "ex08_return_values",
+          "title": "Return Values from Methods",
+          "path": "exercises/02_attributes_and_methods/ex08_return_values.py",
+          "test": "tests/02_attributes_and_methods/test_ex08.py",
+          "hints": [
+            "Methods can compute and return values just like regular functions.",
+            "Use `return` to send a result back to the caller. The method can use `self` attributes in the computation.",
+            "For example: `def area(self):\\n    return self.width * self.height`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_constructors",
+      "title": "Constructors",
+      "lesson": "lessons/03_constructors.md",
+      "exercises": [
+        {
+          "name": "ex09_basic_init",
+          "title": "Basic __init__",
+          "path": "exercises/03_constructors/ex09_basic_init.py",
+          "test": "tests/03_constructors/test_ex09.py",
+          "hints": [
+            "`__init__` is a special method that runs automatically when you create an instance.",
+            "Define it as `def __init__(self, name, age):` and assign: `self.name = name`.",
+            "Now `Dog(\"Rex\", 3)` creates a dog with those attributes already set."
+          ]
+        },
+        {
+          "name": "ex10_init_defaults",
+          "title": "__init__ with Defaults",
+          "path": "exercises/03_constructors/ex10_init_defaults.py",
+          "test": "tests/03_constructors/test_ex10.py",
+          "hints": [
+            "Default parameter values let callers omit arguments: `def __init__(self, name, color=\"brown\")`.",
+            "Parameters with defaults must come after parameters without defaults.",
+            "Callers can override defaults: `Cat(\"Whiskers\")` uses brown, `Cat(\"Whiskers\", \"black\")` uses black."
+          ]
+        },
+        {
+          "name": "ex11_init_validation",
+          "title": "Validation in __init__",
+          "path": "exercises/03_constructors/ex11_init_validation.py",
+          "test": "tests/03_constructors/test_ex11.py",
+          "hints": [
+            "Check the argument values in `__init__` before assigning them to `self`.",
+            "Use `if` to check conditions and `raise ValueError(\"message\")` when they fail.",
+            "`if age < 0:\\n    raise ValueError(\"Age cannot be negative\")\\nself.age = age`"
+          ]
+        },
+        {
+          "name": "ex12_from_string",
+          "title": "Alternative Constructor",
+          "path": "exercises/03_constructors/ex12_from_string.py",
+          "test": "tests/03_constructors/test_ex12.py",
+          "hints": [
+            "A `@classmethod` receives the class (`cls`) as its first argument instead of an instance.",
+            "Inside the classmethod, parse the input and call `cls(...)` to create a new instance.",
+            "`@classmethod\\ndef from_string(cls, s):\\n    name, age = s.split(\"-\")\\n    return cls(name, int(age))`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04_instance_vs_class_variables",
+      "title": "Instance vs Class Variables",
+      "lesson": "lessons/04_instance_vs_class_variables.md",
+      "exercises": [
+        {
+          "name": "ex13_class_variable",
+          "title": "Class Variable",
+          "path": "exercises/04_instance_vs_class_variables/ex13_class_variable.py",
+          "test": "tests/04_instance_vs_class_variables/test_ex13.py",
+          "hints": [
+            "A class variable is defined directly inside the class body, outside any method.",
+            "All instances share the same class variable. Access it via `ClassName.var` or `self.var`.",
+            "`class Dog:\\n    species = \"Canis familiaris\"` -- every Dog instance sees the same species."
+          ]
+        },
+        {
+          "name": "ex14_instance_vs_class",
+          "title": "Instance Shadows Class",
+          "path": "exercises/04_instance_vs_class_variables/ex14_instance_vs_class.py",
+          "test": "tests/04_instance_vs_class_variables/test_ex14.py",
+          "hints": [
+            "Assigning to `self.x` creates an instance attribute, even if a class variable `x` already exists.",
+            "The instance attribute shadows (hides) the class variable for that specific instance only.",
+            "After `self.x = 10`, `obj.x` returns 10 but `ClassName.x` still returns the original class value."
+          ]
+        },
+        {
+          "name": "ex15_counting_instances",
+          "title": "Counting Instances",
+          "path": "exercises/04_instance_vs_class_variables/ex15_counting_instances.py",
+          "test": "tests/04_instance_vs_class_variables/test_ex15.py",
+          "hints": [
+            "Use a class variable as a counter and increment it each time `__init__` runs.",
+            "Increment with `ClassName.count += 1` inside `__init__`, not `self.count += 1`.",
+            "`class Robot:\\n    count = 0\\n    def __init__(self):\\n        Robot.count += 1`"
+          ]
+        },
+        {
+          "name": "ex16_class_methods",
+          "title": "Class Methods",
+          "path": "exercises/04_instance_vs_class_variables/ex16_class_methods.py",
+          "test": "tests/04_instance_vs_class_variables/test_ex16.py",
+          "hints": [
+            "Decorate a method with `@classmethod` so it receives `cls` (the class) instead of `self`.",
+            "Use `cls.variable` inside the classmethod to read or modify class-level state.",
+            "`@classmethod\\ndef reset_count(cls):\\n    cls.count = 0`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_encapsulation",
+      "title": "Encapsulation",
+      "lesson": "lessons/05_encapsulation.md",
+      "exercises": [
+        {
+          "name": "ex17_public_attributes",
+          "title": "Public Attributes",
+          "path": "exercises/05_encapsulation/ex17_public_attributes.py",
+          "test": "tests/05_encapsulation/test_ex17.py",
+          "hints": [
+            "In Python, attributes without a leading underscore are considered public by convention.",
+            "Public attributes can be read and written freely from outside the class.",
+            "Define `self.name` and `self.age` in `__init__` -- they are accessible as `obj.name` and `obj.age`."
+          ]
+        },
+        {
+          "name": "ex18_private_convention",
+          "title": "Single Underscore Convention",
+          "path": "exercises/05_encapsulation/ex18_private_convention.py",
+          "test": "tests/05_encapsulation/test_ex18.py",
+          "hints": [
+            "A single leading underscore (e.g., `_balance`) signals 'internal use' but does not prevent access.",
+            "It is a convention among Python developers meaning 'treat this as private'.",
+            "Define `self._balance` in `__init__` and provide a public method to interact with it safely."
+          ]
+        },
+        {
+          "name": "ex19_name_mangling",
+          "title": "Name Mangling",
+          "path": "exercises/05_encapsulation/ex19_name_mangling.py",
+          "test": "tests/05_encapsulation/test_ex19.py",
+          "hints": [
+            "Double leading underscores trigger name mangling: `__secret` becomes `_ClassName__secret`.",
+            "This makes accidental access from subclasses harder, but it is not true security.",
+            "Set `self.__secret = value` in __init__. Access externally via `obj._ClassName__secret`."
+          ]
+        },
+        {
+          "name": "ex20_properties",
+          "title": "Properties",
+          "path": "exercises/05_encapsulation/ex20_properties.py",
+          "test": "tests/05_encapsulation/test_ex20.py",
+          "hints": [
+            "The `@property` decorator lets you define a method that is accessed like an attribute.",
+            "Store the real data in a private attribute (e.g., `self._temp_c`) and expose it via a property.",
+            "`@property\\ndef fahrenheit(self):\\n    return self._temp_c * 9/5 + 32`"
+          ]
+        },
+        {
+          "name": "ex21_setter_validation",
+          "title": "Property Setter with Validation",
+          "path": "exercises/05_encapsulation/ex21_setter_validation.py",
+          "test": "tests/05_encapsulation/test_ex21.py",
+          "hints": [
+            "Define a setter using `@property_name.setter` to run code when an attribute is assigned.",
+            "Inside the setter, validate the value before storing it in the private backing attribute.",
+            "`@name.setter\\ndef name(self, value):\\n    if not value:\\n        raise ValueError(\"Name cannot be empty\")\\n    self._name = value`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06_inheritance",
+      "title": "Inheritance",
+      "lesson": "lessons/06_inheritance.md",
+      "exercises": [
+        {
+          "name": "ex22_basic_inheritance",
+          "title": "Basic Inheritance",
+          "path": "exercises/06_inheritance/ex22_basic_inheritance.py",
+          "test": "tests/06_inheritance/test_ex22.py",
+          "hints": [
+            "Put the parent class name in parentheses: `class Child(Parent):`.",
+            "The child automatically has all methods and attributes defined in the parent.",
+            "`class Cat(Animal):` inherits everything from Animal. You can add new methods in Cat too."
+          ]
+        },
+        {
+          "name": "ex23_super_init",
+          "title": "Calling super().__init__",
+          "path": "exercises/06_inheritance/ex23_super_init.py",
+          "test": "tests/06_inheritance/test_ex23.py",
+          "hints": [
+            "If the child defines its own `__init__`, the parent's `__init__` is not called automatically.",
+            "Use `super().__init__(...)` inside the child's `__init__` to initialize the parent's attributes.",
+            "`def __init__(self, name, breed):\\n    super().__init__(name)\\n    self.breed = breed`"
+          ]
+        },
+        {
+          "name": "ex24_method_overriding",
+          "title": "Method Overriding",
+          "path": "exercises/06_inheritance/ex24_method_overriding.py",
+          "test": "tests/06_inheritance/test_ex24.py",
+          "hints": [
+            "Define a method in the child with the exact same name as in the parent.",
+            "The child's version replaces the parent's when called on a child instance.",
+            "You can still call the parent's version inside the override using `super().method_name()`."
+          ]
+        },
+        {
+          "name": "ex25_multiple_inheritance",
+          "title": "Multiple Inheritance",
+          "path": "exercises/06_inheritance/ex25_multiple_inheritance.py",
+          "test": "tests/06_inheritance/test_ex25.py",
+          "hints": [
+            "List multiple base classes separated by commas: `class Child(Base1, Base2):`.",
+            "The child inherits methods from all listed parents.",
+            "If both parents define the same method, Python uses the Method Resolution Order (left to right) to pick one."
+          ]
+        },
+        {
+          "name": "ex26_mro",
+          "title": "Method Resolution Order",
+          "path": "exercises/06_inheritance/ex26_mro.py",
+          "test": "tests/06_inheritance/test_ex26.py",
+          "hints": [
+            "Every class has an `__mro__` attribute (a tuple) or you can call `ClassName.mro()` (a list).",
+            "The MRO determines the order Python searches for methods: left parents first, then right, then grandparents.",
+            "For `class D(B, C)` where B and C both inherit from A, the MRO is D -> B -> C -> A -> object."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_polymorphism",
+      "title": "Polymorphism",
+      "lesson": "lessons/07_polymorphism.md",
+      "exercises": [
+        {
+          "name": "ex27_method_overriding_poly",
+          "title": "Polymorphic Method Overriding",
+          "path": "exercises/07_polymorphism/ex27_method_overriding_poly.py",
+          "test": "tests/07_polymorphism/test_ex27.py",
+          "hints": [
+            "Define the same method name (e.g., `speak`) in multiple classes that share a base class.",
+            "Each subclass returns or does something different in its implementation.",
+            "`class Dog(Animal):\\n    def speak(self): return \"Woof\"\\nclass Cat(Animal):\\n    def speak(self): return \"Meow\"`"
+          ]
+        },
+        {
+          "name": "ex28_duck_typing",
+          "title": "Duck Typing",
+          "path": "exercises/07_polymorphism/ex28_duck_typing.py",
+          "test": "tests/07_polymorphism/test_ex28.py",
+          "hints": [
+            "Duck typing means 'if it walks like a duck and quacks like a duck, it is a duck.'",
+            "Write a function that calls a method on its argument. Any object with that method will work, regardless of class.",
+            "`def get_area(shape):\\n    return shape.area()` works for any object with an `area()` method."
+          ]
+        },
+        {
+          "name": "ex29_isinstance_check",
+          "title": "isinstance and issubclass",
+          "path": "exercises/07_polymorphism/ex29_isinstance_check.py",
+          "test": "tests/07_polymorphism/test_ex29.py",
+          "hints": [
+            "`isinstance(obj, ClassName)` returns True if obj is an instance of ClassName or its subclass.",
+            "`issubclass(Child, Parent)` returns True if Child is a subclass of Parent.",
+            "Both accept a tuple of types: `isinstance(obj, (int, float))` checks against multiple types."
+          ]
+        },
+        {
+          "name": "ex30_polymorphic_collection",
+          "title": "Polymorphic Collection",
+          "path": "exercises/07_polymorphism/ex30_polymorphic_collection.py",
+          "test": "tests/07_polymorphism/test_ex30.py",
+          "hints": [
+            "Store instances of different subclasses in a single list.",
+            "Loop over the list and call the same method on each item. Python dispatches to the correct implementation.",
+            "`for shape in shapes:\\n    total += shape.area()` works because each shape type has its own `area` method."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08_abstraction",
+      "title": "Abstraction",
+      "lesson": "lessons/08_abstraction.md",
+      "exercises": [
+        {
+          "name": "ex31_abstract_class",
+          "title": "Abstract Class",
+          "path": "exercises/08_abstraction/ex31_abstract_class.py",
+          "test": "tests/08_abstraction/test_ex31.py",
+          "hints": [
+            "Import `ABC` and `abstractmethod` from the `abc` module.",
+            "Inherit from ABC and decorate methods with `@abstractmethod` to make them required.",
+            "`class Shape(ABC):\\n    @abstractmethod\\n    def area(self):\\n        pass`"
+          ]
+        },
+        {
+          "name": "ex32_implement_abstract",
+          "title": "Implement Abstract Methods",
+          "path": "exercises/08_abstraction/ex32_implement_abstract.py",
+          "test": "tests/08_abstraction/test_ex32.py",
+          "hints": [
+            "Create a class that inherits from the abstract base class.",
+            "You must implement every `@abstractmethod` or Python will raise TypeError on instantiation.",
+            "`class Circle(Shape):\\n    def area(self):\\n        return 3.14159 * self.radius ** 2`"
+          ]
+        },
+        {
+          "name": "ex33_abstract_property",
+          "title": "Abstract Property",
+          "path": "exercises/08_abstraction/ex33_abstract_property.py",
+          "test": "tests/08_abstraction/test_ex33.py",
+          "hints": [
+            "Combine `@property` with `@abstractmethod` to require subclasses to provide a property.",
+            "Stack the decorators: put `@property` above `@abstractmethod` (or use `@abstractmethod` on a `@property`).",
+            "`@property\\n@abstractmethod\\ndef name(self):\\n    pass` forces subclasses to implement a `name` property."
+          ]
+        },
+        {
+          "name": "ex34_interface_pattern",
+          "title": "Interface Pattern",
+          "path": "exercises/08_abstraction/ex34_interface_pattern.py",
+          "test": "tests/08_abstraction/test_ex34.py",
+          "hints": [
+            "Define multiple ABCs, each with a small set of abstract methods, like interfaces in other languages.",
+            "A class can inherit from multiple ABCs: `class MyClass(Printable, Serializable):`.",
+            "Implement all abstract methods from every ABC you inherit from."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09_composition_vs_inheritance",
+      "title": "Composition vs Inheritance",
+      "lesson": "lessons/09_composition_vs_inheritance.md",
+      "exercises": [
+        {
+          "name": "ex35_composition_basic",
+          "title": "Basic Composition",
+          "path": "exercises/09_composition_vs_inheritance/ex35_composition_basic.py",
+          "test": "tests/09_composition_vs_inheritance/test_ex35.py",
+          "hints": [
+            "Instead of inheriting, store an instance of another class as an attribute.",
+            "For example, a `Car` has an `Engine`: `self.engine = Engine(horsepower)`.",
+            "Access composed object methods: `self.engine.start()` inside a Car method."
+          ]
+        },
+        {
+          "name": "ex36_delegation",
+          "title": "Delegation",
+          "path": "exercises/09_composition_vs_inheritance/ex36_delegation.py",
+          "test": "tests/09_composition_vs_inheritance/test_ex36.py",
+          "hints": [
+            "Delegation means the outer object's method calls the inner object's method.",
+            "Define a method on the outer class that forwards to the composed object.",
+            "`def start(self):\\n    return self.engine.start()` delegates the `start` call to the engine."
+          ]
+        },
+        {
+          "name": "ex37_has_a_vs_is_a",
+          "title": "Has-a vs Is-a",
+          "path": "exercises/09_composition_vs_inheritance/ex37_has_a_vs_is_a.py",
+          "test": "tests/09_composition_vs_inheritance/test_ex37.py",
+          "hints": [
+            "\"Is-a\" (inheritance): a Dog is an Animal. \"Has-a\" (composition): a Car has an Engine.",
+            "If a class just needs behavior from another, prefer composition. Use inheritance only for true type relationships.",
+            "Refactor: replace `class Stack(list)` with a Stack that has a `self._items = []` list attribute."
+          ]
+        },
+        {
+          "name": "ex38_dependency_injection",
+          "title": "Dependency Injection",
+          "path": "exercises/09_composition_vs_inheritance/ex38_dependency_injection.py",
+          "test": "tests/09_composition_vs_inheritance/test_ex38.py",
+          "hints": [
+            "Instead of creating dependencies inside a class, accept them as constructor parameters.",
+            "This makes the class flexible: pass a real database or a mock for testing.",
+            "`def __init__(self, db):\\n    self.db = db` lets callers inject any object that has the right methods."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10_magic_dunder_methods",
+      "title": "Magic/Dunder Methods",
+      "lesson": "lessons/10_magic_dunder_methods.md",
+      "exercises": [
+        {
+          "name": "ex39_str_repr",
+          "title": "__str__ and __repr__",
+          "path": "exercises/10_magic_dunder_methods/ex39_str_repr.py",
+          "test": "tests/10_magic_dunder_methods/test_ex39.py",
+          "hints": [
+            "`__str__` is for end-users (used by `print()`), `__repr__` is for developers (used in the REPL).",
+            "`__repr__` should ideally return a string that could recreate the object.",
+            "`def __repr__(self):\\n    return f\"Point({self.x}, {self.y})\"\\ndef __str__(self):\\n    return f\"({self.x}, {self.y})\"`"
+          ]
+        },
+        {
+          "name": "ex40_eq_hash",
+          "title": "__eq__ and __hash__",
+          "path": "exercises/10_magic_dunder_methods/ex40_eq_hash.py",
+          "test": "tests/10_magic_dunder_methods/test_ex40.py",
+          "hints": [
+            "`__eq__` defines behavior for `==`. If you define it, objects become unhashable by default.",
+            "Define `__hash__` to make objects usable in sets and as dict keys. Use a tuple of the same fields as `__eq__`.",
+            "`def __eq__(self, other):\\n    return (self.x, self.y) == (other.x, other.y)\\ndef __hash__(self):\\n    return hash((self.x, self.y))`"
+          ]
+        },
+        {
+          "name": "ex41_comparison",
+          "title": "Comparison Operators",
+          "path": "exercises/10_magic_dunder_methods/ex41_comparison.py",
+          "test": "tests/10_magic_dunder_methods/test_ex41.py",
+          "hints": [
+            "Implement `__lt__`, `__le__`, `__gt__`, `__ge__` for <, <=, >, >= respectively.",
+            "Use `@functools.total_ordering` to auto-generate the rest from just `__eq__` and `__lt__`.",
+            "`from functools import total_ordering\\n@total_ordering\\nclass Student:\\n    def __lt__(self, other):\\n        return self.grade < other.grade`"
+          ]
+        },
+        {
+          "name": "ex42_arithmetic",
+          "title": "Arithmetic Operators",
+          "path": "exercises/10_magic_dunder_methods/ex42_arithmetic.py",
+          "test": "tests/10_magic_dunder_methods/test_ex42.py",
+          "hints": [
+            "`__add__` handles `+`, `__sub__` handles `-`. Return a new object with the computed values.",
+            "For a Vector class, add/subtract component-wise and return a new Vector.",
+            "`def __add__(self, other):\\n    return Vector(self.x + other.x, self.y + other.y)`"
+          ]
+        },
+        {
+          "name": "ex43_container",
+          "title": "Container Protocol",
+          "path": "exercises/10_magic_dunder_methods/ex43_container.py",
+          "test": "tests/10_magic_dunder_methods/test_ex43.py",
+          "hints": [
+            "`__len__` supports `len()`, `__getitem__` supports indexing `[]`, `__contains__` supports `in`.",
+            "Store items in an internal list and delegate to it in your dunder methods.",
+            "`def __len__(self):\\n    return len(self._items)\\ndef __getitem__(self, index):\\n    return self._items[index]`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11_solid_principles",
+      "title": "SOLID Principles",
+      "lesson": "lessons/11_solid_principles.md",
+      "exercises": [
+        {
+          "name": "ex44_single_responsibility",
+          "title": "Single Responsibility Principle",
+          "path": "exercises/11_solid_principles/ex44_single_responsibility.py",
+          "test": "tests/11_solid_principles/test_ex44.py",
+          "hints": [
+            "A class should have only one reason to change. If it does too many things, split it up.",
+            "Identify distinct responsibilities (e.g., data storage vs. formatting vs. persistence) and move each to its own class.",
+            "Extract the reporting logic from a `User` class into a separate `UserReport` class."
+          ]
+        },
+        {
+          "name": "ex45_open_closed",
+          "title": "Open/Closed Principle",
+          "path": "exercises/11_solid_principles/ex45_open_closed.py",
+          "test": "tests/11_solid_principles/test_ex45.py",
+          "hints": [
+            "Classes should be open for extension but closed for modification.",
+            "Instead of adding `if/elif` branches for each new type, use polymorphism: add a new subclass.",
+            "Define a base class with a method, then each new type is a subclass that overrides it. No existing code changes."
+          ]
+        },
+        {
+          "name": "ex46_liskov_substitution",
+          "title": "Liskov Substitution Principle",
+          "path": "exercises/11_solid_principles/ex46_liskov_substitution.py",
+          "test": "tests/11_solid_principles/test_ex46.py",
+          "hints": [
+            "Subclasses must be usable wherever the parent class is expected, without breaking behavior.",
+            "A classic violation: `Square` inheriting from `Rectangle` and breaking width/height independence.",
+            "Fix by restructuring: both Square and Rectangle inherit from a common Shape ABC with an area method."
+          ]
+        },
+        {
+          "name": "ex47_dependency_inversion",
+          "title": "Dependency Inversion Principle",
+          "path": "exercises/11_solid_principles/ex47_dependency_inversion.py",
+          "test": "tests/11_solid_principles/test_ex47.py",
+          "hints": [
+            "High-level modules should not depend on low-level modules; both should depend on abstractions.",
+            "Define an ABC (e.g., `NotificationService`) and have both the sender and the concrete service implement/use it.",
+            "Pass the abstract type into the constructor: `def __init__(self, service: NotificationService):`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12_mini_projects",
+      "title": "Mini-Projects",
+      "lesson": "lessons/12_mini_projects.md",
+      "exercises": [
+        {
+          "name": "ex48_library_system",
+          "title": "Library System",
+          "path": "exercises/12_mini_projects/ex48_library_system.py",
+          "test": "tests/12_mini_projects/test_ex48.py",
+          "hints": [
+            "Design three classes: `Book` (title, author, isbn, is_available), `Member` (name, borrowed_books list), and `Library` (collection of books and members).",
+            "Library should have methods like `add_book`, `register_member`, `borrow_book(member, isbn)`, and `return_book(member, isbn)`. Track availability on the Book.",
+            "In `borrow_book`: check the book is available, add it to the member's list, set `is_available = False`. Raise an exception if unavailable."
+          ]
+        },
+        {
+          "name": "ex49_shape_hierarchy",
+          "title": "Shape Hierarchy",
+          "path": "exercises/12_mini_projects/ex49_shape_hierarchy.py",
+          "test": "tests/12_mini_projects/test_ex49.py",
+          "hints": [
+            "Create a `Shape` ABC with abstract methods `area()` and `perimeter()`. Implement `Circle`, `Rectangle`, and `Triangle`.",
+            "Add `__eq__` (compare by area), `__lt__` (compare by area), and `__repr__` to each shape. Consider using `@total_ordering`.",
+            "A list of mixed shapes should be sortable with `sorted(shapes)` because you implemented comparison operators."
+          ]
+        },
+        {
+          "name": "ex50_plugin_system",
+          "title": "Plugin System",
+          "path": "exercises/12_mini_projects/ex50_plugin_system.py",
+          "test": "tests/12_mini_projects/test_ex50.py",
+          "hints": [
+            "Define a `Plugin` ABC with an abstract `execute(data)` method. Create a `PluginRegistry` class that stores and manages plugins.",
+            "The registry should have `register(plugin)`, `unregister(name)`, and `run_all(data)` methods. Store plugins in a dict keyed by name.",
+            "Use `__init_subclass__` or a class decorator to auto-register plugin classes, or keep it simple with manual `registry.register(MyPlugin())`."
+          ]
+        }
+      ]
+    }
+  ]
+}
