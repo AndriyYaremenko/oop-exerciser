@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "01_select_basics",
+      "title": "SELECT Basics",
+      "lesson": "lessons/01_select_basics.md",
+      "exercises": [
+        {
+          "name": "ex01_select_all",
+          "title": "Select All Columns",
+          "path": "exercises/01_select_basics/ex01_select_all.sql",
+          "test": "tests/01_select_basics/test_ex01.py",
+          "hints": [
+            "Use SELECT * to retrieve all columns from a table.",
+            "The full syntax is: SELECT * FROM table_name;",
+            "SELECT * FROM employees;"
+          ]
+        },
+        {
+          "name": "ex02_select_columns",
+          "title": "Select Specific Columns",
+          "path": "exercises/01_select_basics/ex02_select_columns.sql",
+          "test": "tests/01_select_basics/test_ex02.py",
+          "hints": [
+            "List the column names you want separated by commas after SELECT.",
+            "SELECT column1, column2 FROM table_name;",
+            "SELECT name, department FROM employees;"
+          ]
+        },
+        {
+          "name": "ex03_where_clause",
+          "title": "WHERE Clause",
+          "path": "exercises/01_select_basics/ex03_where_clause.sql",
+          "test": "tests/01_select_basics/test_ex03.py",
+          "hints": [
+            "WHERE filters rows based on a condition.",
+            "Use = for exact matches: WHERE column = 'value'",
+            "SELECT * FROM employees WHERE department = 'Engineering';"
+          ]
+        },
+        {
+          "name": "ex04_comparison_ops",
+          "title": "Comparison Operators",
+          "path": "exercises/01_select_basics/ex04_comparison_ops.sql",
+          "test": "tests/01_select_basics/test_ex04.py",
+          "hints": [
+            "SQL supports >, <, >=, <=, =, != (or <>) for comparisons.",
+            "Use these in WHERE clauses: WHERE salary > 50000",
+            "SELECT name, salary FROM employees WHERE salary >= 90000;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02_filtering_and_sorting",
+      "title": "Filtering & Sorting",
+      "lesson": "lessons/02_filtering_and_sorting.md",
+      "exercises": [
+        {
+          "name": "ex05_and_or",
+          "title": "AND / OR",
+          "path": "exercises/02_filtering_and_sorting/ex05_and_or.sql",
+          "test": "tests/02_filtering_and_sorting/test_ex05.py",
+          "hints": [
+            "AND requires both conditions to be true. OR requires at least one.",
+            "Use parentheses to group conditions: WHERE (a OR b) AND c",
+            "SELECT * FROM employees WHERE department = 'Engineering' AND salary > 80000;"
+          ]
+        },
+        {
+          "name": "ex06_in_between",
+          "title": "IN and BETWEEN",
+          "path": "exercises/02_filtering_and_sorting/ex06_in_between.sql",
+          "test": "tests/02_filtering_and_sorting/test_ex06.py",
+          "hints": [
+            "IN checks if a value matches any in a list: WHERE col IN ('a', 'b', 'c')",
+            "BETWEEN checks a range (inclusive): WHERE col BETWEEN 10 AND 20",
+            "SELECT * FROM employees WHERE department IN ('Engineering', 'Marketing');"
+          ]
+        },
+        {
+          "name": "ex07_like_pattern",
+          "title": "LIKE Pattern Matching",
+          "path": "exercises/02_filtering_and_sorting/ex07_like_pattern.sql",
+          "test": "tests/02_filtering_and_sorting/test_ex07.py",
+          "hints": [
+            "LIKE uses % for any sequence of characters and _ for a single character.",
+            "WHERE name LIKE 'A%' finds names starting with A.",
+            "SELECT * FROM employees WHERE name LIKE '%son';"
+          ]
+        },
+        {
+          "name": "ex08_order_by",
+          "title": "ORDER BY",
+          "path": "exercises/02_filtering_and_sorting/ex08_order_by.sql",
+          "test": "tests/02_filtering_and_sorting/test_ex08.py",
+          "hints": [
+            "ORDER BY sorts results. Default is ASC (ascending).",
+            "Use DESC for descending order: ORDER BY salary DESC",
+            "SELECT * FROM employees ORDER BY salary DESC;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_functions_and_aliases",
+      "title": "Functions & Aliases",
+      "lesson": "lessons/03_functions_and_aliases.md",
+      "exercises": [
+        {
+          "name": "ex09_count_sum_avg",
+          "title": "COUNT, SUM, AVG",
+          "path": "exercises/03_functions_and_aliases/ex09_count_sum_avg.sql",
+          "test": "tests/03_functions_and_aliases/test_ex09.py",
+          "hints": [
+            "COUNT(*) counts all rows. SUM(col) adds up values. AVG(col) computes the average.",
+            "These are aggregate functions that collapse multiple rows into one result.",
+            "SELECT COUNT(*) AS total, SUM(salary) AS total_salary, AVG(salary) AS avg_salary FROM employees;"
+          ]
+        },
+        {
+          "name": "ex10_min_max",
+          "title": "MIN and MAX",
+          "path": "exercises/03_functions_and_aliases/ex10_min_max.sql",
+          "test": "tests/03_functions_and_aliases/test_ex10.py",
+          "hints": [
+            "MIN(col) returns the smallest value, MAX(col) returns the largest.",
+            "These work on numbers, text (alphabetical), and dates.",
+            "SELECT MIN(salary) AS lowest, MAX(salary) AS highest FROM employees;"
+          ]
+        },
+        {
+          "name": "ex11_column_aliases",
+          "title": "Column Aliases",
+          "path": "exercises/03_functions_and_aliases/ex11_column_aliases.sql",
+          "test": "tests/03_functions_and_aliases/test_ex11.py",
+          "hints": [
+            "Use AS to rename a column in the result: SELECT col AS alias_name",
+            "Aliases make output more readable, especially for computed columns.",
+            "SELECT name AS employee_name, salary * 12 AS annual_salary FROM employees;"
+          ]
+        },
+        {
+          "name": "ex12_string_functions",
+          "title": "String Functions",
+          "path": "exercises/03_functions_and_aliases/ex12_string_functions.sql",
+          "test": "tests/03_functions_and_aliases/test_ex12.py",
+          "hints": [
+            "SQLite supports UPPER(), LOWER(), LENGTH(), SUBSTR(), TRIM(), and || for concatenation.",
+            "UPPER(name) converts to uppercase. LENGTH(name) returns the character count.",
+            "SELECT UPPER(name) AS upper_name, LENGTH(name) AS name_length FROM employees;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04_grouping",
+      "title": "Grouping",
+      "lesson": "lessons/04_grouping.md",
+      "exercises": [
+        {
+          "name": "ex13_group_by",
+          "title": "GROUP BY",
+          "path": "exercises/04_grouping/ex13_group_by.sql",
+          "test": "tests/04_grouping/test_ex13.py",
+          "hints": [
+            "GROUP BY groups rows that have the same value in specified columns.",
+            "Use aggregate functions (COUNT, SUM, AVG) with GROUP BY to get per-group results.",
+            "SELECT department, COUNT(*) AS emp_count FROM employees GROUP BY department;"
+          ]
+        },
+        {
+          "name": "ex14_having",
+          "title": "HAVING",
+          "path": "exercises/04_grouping/ex14_having.sql",
+          "test": "tests/04_grouping/test_ex14.py",
+          "hints": [
+            "HAVING filters groups (after GROUP BY), while WHERE filters individual rows (before GROUP BY).",
+            "Use HAVING with aggregate functions: HAVING COUNT(*) > 1",
+            "SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department HAVING AVG(salary) > 80000;"
+          ]
+        },
+        {
+          "name": "ex15_group_multiple",
+          "title": "Multi-Column GROUP BY",
+          "path": "exercises/04_grouping/ex15_group_multiple.sql",
+          "test": "tests/04_grouping/test_ex15.py",
+          "hints": [
+            "You can group by multiple columns: GROUP BY col1, col2",
+            "This creates a group for each unique combination of values.",
+            "SELECT department, hire_date, COUNT(*) FROM employees GROUP BY department, hire_date;"
+          ]
+        },
+        {
+          "name": "ex16_count_distinct",
+          "title": "COUNT DISTINCT",
+          "path": "exercises/04_grouping/ex16_count_distinct.sql",
+          "test": "tests/04_grouping/test_ex16.py",
+          "hints": [
+            "COUNT(DISTINCT col) counts unique values only, ignoring duplicates.",
+            "This is useful for counting unique categories, departments, etc.",
+            "SELECT COUNT(DISTINCT department) AS unique_departments FROM employees;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_joins",
+      "title": "Joins",
+      "lesson": "lessons/05_joins.md",
+      "exercises": [
+        {
+          "name": "ex17_inner_join",
+          "title": "INNER JOIN",
+          "path": "exercises/05_joins/ex17_inner_join.sql",
+          "test": "tests/05_joins/test_ex17.py",
+          "hints": [
+            "INNER JOIN returns only rows that have matching values in both tables.",
+            "Syntax: SELECT ... FROM table1 INNER JOIN table2 ON table1.col = table2.col",
+            "SELECT e.name, d.department_name FROM employees e INNER JOIN departments d ON e.department_id = d.id;"
+          ]
+        },
+        {
+          "name": "ex18_left_join",
+          "title": "LEFT JOIN",
+          "path": "exercises/05_joins/ex18_left_join.sql",
+          "test": "tests/05_joins/test_ex18.py",
+          "hints": [
+            "LEFT JOIN returns all rows from the left table, with NULLs where there's no match on the right.",
+            "Useful for finding rows that don't have a match: WHERE right_table.col IS NULL",
+            "SELECT e.name, d.department_name FROM employees e LEFT JOIN departments d ON e.department_id = d.id;"
+          ]
+        },
+        {
+          "name": "ex19_multi_join",
+          "title": "Three-Table Join",
+          "path": "exercises/05_joins/ex19_multi_join.sql",
+          "test": "tests/05_joins/test_ex19.py",
+          "hints": [
+            "Chain multiple JOINs: FROM a JOIN b ON ... JOIN c ON ...",
+            "Each JOIN adds another table. Use table aliases (a, b, c) to keep it readable.",
+            "SELECT e.name, d.department_name, p.project_name FROM employees e JOIN departments d ON e.department_id = d.id JOIN projects p ON e.id = p.lead_id;"
+          ]
+        },
+        {
+          "name": "ex20_self_join",
+          "title": "Self Join",
+          "path": "exercises/05_joins/ex20_self_join.sql",
+          "test": "tests/05_joins/test_ex20.py",
+          "hints": [
+            "A self join joins a table to itself. Use different aliases for each copy.",
+            "Common use: finding related rows within the same table (e.g., manager-employee).",
+            "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06_subqueries",
+      "title": "Subqueries",
+      "lesson": "lessons/06_subqueries.md",
+      "exercises": [
+        {
+          "name": "ex21_scalar_subquery",
+          "title": "Scalar Subquery",
+          "path": "exercises/06_subqueries/ex21_scalar_subquery.sql",
+          "test": "tests/06_subqueries/test_ex21.py",
+          "hints": [
+            "A scalar subquery returns exactly one value (one row, one column).",
+            "Use it in WHERE: WHERE salary > (SELECT AVG(salary) FROM employees)",
+            "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);"
+          ]
+        },
+        {
+          "name": "ex22_in_subquery",
+          "title": "IN Subquery",
+          "path": "exercises/06_subqueries/ex22_in_subquery.sql",
+          "test": "tests/06_subqueries/test_ex22.py",
+          "hints": [
+            "An IN subquery returns a list of values to match against.",
+            "WHERE col IN (SELECT col FROM other_table WHERE ...)",
+            "SELECT name FROM employees WHERE department_id IN (SELECT id FROM departments WHERE budget > 100000);"
+          ]
+        },
+        {
+          "name": "ex23_exists",
+          "title": "EXISTS",
+          "path": "exercises/06_subqueries/ex23_exists.sql",
+          "test": "tests/06_subqueries/test_ex23.py",
+          "hints": [
+            "EXISTS returns TRUE if the subquery returns any rows at all.",
+            "It's often faster than IN for large datasets.",
+            "SELECT d.department_name FROM departments d WHERE EXISTS (SELECT 1 FROM employees e WHERE e.department_id = d.id);"
+          ]
+        },
+        {
+          "name": "ex24_correlated_subquery",
+          "title": "Correlated Subquery",
+          "path": "exercises/06_subqueries/ex24_correlated_subquery.sql",
+          "test": "tests/06_subqueries/test_ex24.py",
+          "hints": [
+            "A correlated subquery references a column from the outer query.",
+            "It runs once per row of the outer query.",
+            "SELECT name, salary FROM employees e WHERE salary > (SELECT AVG(salary) FROM employees WHERE department_id = e.department_id);"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_data_modification",
+      "title": "Data Modification",
+      "lesson": "lessons/07_data_modification.md",
+      "exercises": [
+        {
+          "name": "ex25_insert_row",
+          "title": "INSERT INTO",
+          "path": "exercises/07_data_modification/ex25_insert_row.sql",
+          "test": "tests/07_data_modification/test_ex25.py",
+          "hints": [
+            "INSERT INTO table (col1, col2) VALUES (val1, val2);",
+            "List the columns you want to fill, then provide matching values.",
+            "INSERT INTO products (name, price, category) VALUES ('Keyboard', 49.99, 'Electronics');"
+          ]
+        },
+        {
+          "name": "ex26_insert_multiple",
+          "title": "Insert Multiple Rows",
+          "path": "exercises/07_data_modification/ex26_insert_multiple.sql",
+          "test": "tests/07_data_modification/test_ex26.py",
+          "hints": [
+            "Insert multiple rows by listing multiple value sets separated by commas.",
+            "INSERT INTO table (col1, col2) VALUES (v1, v2), (v3, v4), (v5, v6);",
+            "INSERT INTO products (name, price, category) VALUES ('Mouse', 29.99, 'Electronics'), ('Notebook', 5.99, 'Office');"
+          ]
+        },
+        {
+          "name": "ex27_update",
+          "title": "UPDATE",
+          "path": "exercises/07_data_modification/ex27_update.sql",
+          "test": "tests/07_data_modification/test_ex27.py",
+          "hints": [
+            "UPDATE table SET col = value WHERE condition;",
+            "Always use WHERE to avoid updating every row in the table!",
+            "UPDATE products SET price = 39.99 WHERE name = 'Keyboard';"
+          ]
+        },
+        {
+          "name": "ex28_delete",
+          "title": "DELETE",
+          "path": "exercises/07_data_modification/ex28_delete.sql",
+          "test": "tests/07_data_modification/test_ex28.py",
+          "hints": [
+            "DELETE FROM table WHERE condition;",
+            "Always use WHERE to avoid deleting every row!",
+            "DELETE FROM products WHERE category = 'Discontinued';"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08_table_design",
+      "title": "Table Design",
+      "lesson": "lessons/08_table_design.md",
+      "exercises": [
+        {
+          "name": "ex29_create_table",
+          "title": "CREATE TABLE",
+          "path": "exercises/08_table_design/ex29_create_table.sql",
+          "test": "tests/08_table_design/test_ex29.py",
+          "hints": [
+            "CREATE TABLE name (col1 TYPE, col2 TYPE, ...);",
+            "Common SQLite types: INTEGER, TEXT, REAL, BLOB.",
+            "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, grade REAL);"
+          ]
+        },
+        {
+          "name": "ex30_constraints",
+          "title": "Constraints",
+          "path": "exercises/08_table_design/ex30_constraints.sql",
+          "test": "tests/08_table_design/test_ex30.py",
+          "hints": [
+            "Constraints enforce rules: NOT NULL, UNIQUE, PRIMARY KEY, DEFAULT, CHECK.",
+            "CHECK validates a condition: CHECK(age >= 0).",
+            "CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK(age >= 0));"
+          ]
+        },
+        {
+          "name": "ex31_foreign_keys",
+          "title": "Foreign Keys",
+          "path": "exercises/08_table_design/ex31_foreign_keys.sql",
+          "test": "tests/08_table_design/test_ex31.py",
+          "hints": [
+            "Foreign keys link rows in one table to rows in another.",
+            "FOREIGN KEY (col) REFERENCES other_table(col)",
+            "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, FOREIGN KEY (customer_id) REFERENCES customers(id));"
+          ]
+        },
+        {
+          "name": "ex32_alter_table",
+          "title": "ALTER TABLE",
+          "path": "exercises/08_table_design/ex32_alter_table.sql",
+          "test": "tests/08_table_design/test_ex32.py",
+          "hints": [
+            "ALTER TABLE lets you add or rename columns.",
+            "ALTER TABLE name ADD COLUMN col_name TYPE;",
+            "ALTER TABLE employees ADD COLUMN phone TEXT;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09_set_operations_and_case",
+      "title": "Set Operations & CASE",
+      "lesson": "lessons/09_set_operations_and_case.md",
+      "exercises": [
+        {
+          "name": "ex33_union",
+          "title": "UNION",
+          "path": "exercises/09_set_operations_and_case/ex33_union.sql",
+          "test": "tests/09_set_operations_and_case/test_ex33.py",
+          "hints": [
+            "UNION combines results from two queries and removes duplicates.",
+            "Both queries must return the same number of columns with compatible types.",
+            "SELECT name FROM employees UNION SELECT name FROM contractors;"
+          ]
+        },
+        {
+          "name": "ex34_intersect_except",
+          "title": "INTERSECT and EXCEPT",
+          "path": "exercises/09_set_operations_and_case/ex34_intersect_except.sql",
+          "test": "tests/09_set_operations_and_case/test_ex34.py",
+          "hints": [
+            "INTERSECT returns rows common to both queries. EXCEPT returns rows in the first but not the second.",
+            "These are set operations: think of Venn diagrams.",
+            "SELECT name FROM employees INTERSECT SELECT name FROM project_leads;"
+          ]
+        },
+        {
+          "name": "ex35_case_when",
+          "title": "CASE WHEN",
+          "path": "exercises/09_set_operations_and_case/ex35_case_when.sql",
+          "test": "tests/09_set_operations_and_case/test_ex35.py",
+          "hints": [
+            "CASE WHEN condition THEN result ELSE default END",
+            "It works like an if/else inside a query.",
+            "SELECT name, CASE WHEN salary > 90000 THEN 'High' WHEN salary > 70000 THEN 'Mid' ELSE 'Low' END AS bracket FROM employees;"
+          ]
+        },
+        {
+          "name": "ex36_coalesce_nullif",
+          "title": "COALESCE and NULLIF",
+          "path": "exercises/09_set_operations_and_case/ex36_coalesce_nullif.sql",
+          "test": "tests/09_set_operations_and_case/test_ex36.py",
+          "hints": [
+            "COALESCE returns the first non-NULL argument. NULLIF returns NULL if two values are equal.",
+            "COALESCE(col, 'default') replaces NULLs with a default value.",
+            "SELECT name, COALESCE(phone, 'N/A') AS phone FROM employees;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10_views_and_indexes",
+      "title": "Views & Indexes",
+      "lesson": "lessons/10_views_and_indexes.md",
+      "exercises": [
+        {
+          "name": "ex37_create_view",
+          "title": "CREATE VIEW",
+          "path": "exercises/10_views_and_indexes/ex37_create_view.sql",
+          "test": "tests/10_views_and_indexes/test_ex37.py",
+          "hints": [
+            "A view is a saved query that acts like a virtual table.",
+            "CREATE VIEW name AS SELECT ...;",
+            "CREATE VIEW high_earners AS SELECT name, salary FROM employees WHERE salary > 90000;"
+          ]
+        },
+        {
+          "name": "ex38_query_view",
+          "title": "Query a View",
+          "path": "exercises/10_views_and_indexes/ex38_query_view.sql",
+          "test": "tests/10_views_and_indexes/test_ex38.py",
+          "hints": [
+            "Query a view exactly like a table: SELECT * FROM view_name;",
+            "Views can be joined, filtered, and sorted like regular tables.",
+            "SELECT * FROM high_earners ORDER BY salary DESC;"
+          ]
+        },
+        {
+          "name": "ex39_create_index",
+          "title": "CREATE INDEX",
+          "path": "exercises/10_views_and_indexes/ex39_create_index.sql",
+          "test": "tests/10_views_and_indexes/test_ex39.py",
+          "hints": [
+            "An index speeds up lookups on a column.",
+            "CREATE INDEX idx_name ON table(column);",
+            "CREATE INDEX idx_employees_department ON employees(department);"
+          ]
+        },
+        {
+          "name": "ex40_explain_plan",
+          "title": "EXPLAIN",
+          "path": "exercises/10_views_and_indexes/ex40_explain_plan.sql",
+          "test": "tests/10_views_and_indexes/test_ex40.py",
+          "hints": [
+            "EXPLAIN QUERY PLAN shows how SQLite will execute your query.",
+            "It helps you understand if indexes are being used.",
+            "EXPLAIN QUERY PLAN SELECT * FROM employees WHERE department = 'Engineering';"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11_window_functions",
+      "title": "Window Functions",
+      "lesson": "lessons/11_window_functions.md",
+      "exercises": [
+        {
+          "name": "ex41_row_number",
+          "title": "ROW_NUMBER()",
+          "path": "exercises/11_window_functions/ex41_row_number.sql",
+          "test": "tests/11_window_functions/test_ex41.py",
+          "hints": [
+            "ROW_NUMBER() assigns a sequential number to each row within a partition.",
+            "Syntax: ROW_NUMBER() OVER (ORDER BY col) or ROW_NUMBER() OVER (PARTITION BY col ORDER BY col)",
+            "SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) AS rank FROM employees;"
+          ]
+        },
+        {
+          "name": "ex42_rank_dense_rank",
+          "title": "RANK and DENSE_RANK",
+          "path": "exercises/11_window_functions/ex42_rank_dense_rank.sql",
+          "test": "tests/11_window_functions/test_ex42.py",
+          "hints": [
+            "RANK() leaves gaps after ties. DENSE_RANK() does not.",
+            "If two rows tie for rank 1, RANK gives next row rank 3, DENSE_RANK gives rank 2.",
+            "SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS salary_rank FROM employees;"
+          ]
+        },
+        {
+          "name": "ex43_running_total",
+          "title": "Running Total",
+          "path": "exercises/11_window_functions/ex43_running_total.sql",
+          "test": "tests/11_window_functions/test_ex43.py",
+          "hints": [
+            "SUM() OVER (ORDER BY ...) computes a running total.",
+            "The window frame defaults to ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.",
+            "SELECT date, amount, SUM(amount) OVER (ORDER BY date) AS running_total FROM sales;"
+          ]
+        },
+        {
+          "name": "ex44_lag_lead",
+          "title": "LAG and LEAD",
+          "path": "exercises/11_window_functions/ex44_lag_lead.sql",
+          "test": "tests/11_window_functions/test_ex44.py",
+          "hints": [
+            "LAG(col, n) accesses a value from n rows before. LEAD(col, n) accesses n rows after.",
+            "Default offset is 1. You can specify a default value for when there's no previous/next row.",
+            "SELECT date, amount, LAG(amount, 1) OVER (ORDER BY date) AS prev_amount FROM sales;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12_mini_projects",
+      "title": "Mini-Projects",
+      "lesson": "lessons/12_mini_projects.md",
+      "exercises": [
+        {
+          "name": "ex45_library_queries",
+          "title": "Library Query Report",
+          "path": "exercises/12_mini_projects/ex45_library_queries.sql",
+          "test": "tests/12_mini_projects/test_ex45.py",
+          "hints": [
+            "Join the books, members, and loans tables to build a report.",
+            "Use LEFT JOIN to include books that have never been borrowed.",
+            "Combine JOINs with GROUP BY and aggregate functions to summarize borrowing activity."
+          ]
+        },
+        {
+          "name": "ex46_sales_report",
+          "title": "Sales Dashboard",
+          "path": "exercises/12_mini_projects/ex46_sales_report.sql",
+          "test": "tests/12_mini_projects/test_ex46.py",
+          "hints": [
+            "Use GROUP BY with date functions to aggregate sales by month.",
+            "Window functions can show month-over-month comparisons.",
+            "Combine SUM, COUNT, and AVG to build a comprehensive report."
+          ]
+        },
+        {
+          "name": "ex47_employee_hierarchy",
+          "title": "Employee Hierarchy (CTE)",
+          "path": "exercises/12_mini_projects/ex47_employee_hierarchy.sql",
+          "test": "tests/12_mini_projects/test_ex47.py",
+          "hints": [
+            "A CTE (Common Table Expression) is defined with WITH ... AS (...).",
+            "Recursive CTEs can traverse hierarchies: WITH RECURSIVE cte AS (base UNION ALL recursive).",
+            "Start with top-level managers (WHERE manager_id IS NULL), then recursively join employees to their managers."
+          ]
+        },
+        {
+          "name": "ex48_data_migration",
+          "title": "Data Migration",
+          "path": "exercises/12_mini_projects/ex48_data_migration.sql",
+          "test": "tests/12_mini_projects/test_ex48.py",
+          "hints": [
+            "Use INSERT INTO ... SELECT to copy data between tables.",
+            "Create new tables with the desired schema first, then migrate data.",
+            "Use CASE WHEN to transform data during migration."
+          ]
+        }
+      ]
+    }
+  ]
+}

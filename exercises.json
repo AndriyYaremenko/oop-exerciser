@@ -483,15 +483,15 @@
       ]
     },
     {
-      "id": "10_magic_dunder_methods",
+      "id": "10_magic_methods",
       "title": "Magic/Dunder Methods",
-      "lesson": "lessons/10_magic_dunder_methods.md",
+      "lesson": "lessons/10_magic_methods.md",
       "exercises": [
         {
           "name": "ex39_str_repr",
           "title": "__str__ and __repr__",
-          "path": "exercises/10_magic_dunder_methods/ex39_str_repr.py",
-          "test": "tests/10_magic_dunder_methods/test_ex39.py",
+          "path": "exercises/10_magic_methods/ex39_str_repr.py",
+          "test": "tests/10_magic_methods/test_ex39.py",
           "hints": [
             "`__str__` is for end-users (used by `print()`), `__repr__` is for developers (used in the REPL).",
             "`__repr__` should ideally return a string that could recreate the object.",
@@ -501,8 +501,8 @@
         {
           "name": "ex40_eq_hash",
           "title": "__eq__ and __hash__",
-          "path": "exercises/10_magic_dunder_methods/ex40_eq_hash.py",
-          "test": "tests/10_magic_dunder_methods/test_ex40.py",
+          "path": "exercises/10_magic_methods/ex40_eq_hash.py",
+          "test": "tests/10_magic_methods/test_ex40.py",
           "hints": [
             "`__eq__` defines behavior for `==`. If you define it, objects become unhashable by default.",
             "Define `__hash__` to make objects usable in sets and as dict keys. Use a tuple of the same fields as `__eq__`.",
@@ -512,8 +512,8 @@
         {
           "name": "ex41_comparison",
           "title": "Comparison Operators",
-          "path": "exercises/10_magic_dunder_methods/ex41_comparison.py",
-          "test": "tests/10_magic_dunder_methods/test_ex41.py",
+          "path": "exercises/10_magic_methods/ex41_comparison.py",
+          "test": "tests/10_magic_methods/test_ex41.py",
           "hints": [
             "Implement `__lt__`, `__le__`, `__gt__`, `__ge__` for <, <=, >, >= respectively.",
             "Use `@functools.total_ordering` to auto-generate the rest from just `__eq__` and `__lt__`.",
@@ -523,8 +523,8 @@
         {
           "name": "ex42_arithmetic",
           "title": "Arithmetic Operators",
-          "path": "exercises/10_magic_dunder_methods/ex42_arithmetic.py",
-          "test": "tests/10_magic_dunder_methods/test_ex42.py",
+          "path": "exercises/10_magic_methods/ex42_arithmetic.py",
+          "test": "tests/10_magic_methods/test_ex42.py",
           "hints": [
             "`__add__` handles `+`, `__sub__` handles `-`. Return a new object with the computed values.",
             "For a Vector class, add/subtract component-wise and return a new Vector.",
@@ -534,8 +534,8 @@
         {
           "name": "ex43_container",
           "title": "Container Protocol",
-          "path": "exercises/10_magic_dunder_methods/ex43_container.py",
-          "test": "tests/10_magic_dunder_methods/test_ex43.py",
+          "path": "exercises/10_magic_methods/ex43_container.py",
+          "test": "tests/10_magic_methods/test_ex43.py",
           "hints": [
             "`__len__` supports `len()`, `__getitem__` supports indexing `[]`, `__contains__` supports `in`.",
             "Store items in an internal list and delegate to it in your dunder methods.",

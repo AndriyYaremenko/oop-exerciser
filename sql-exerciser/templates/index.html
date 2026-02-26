@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Exerciser</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- CodeMirror 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/theme/material-darker.min.css">
+  <style>
+    /* CodeMirror overrides for our layout */
+    .CodeMirror {
+      height: 100%;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <button class="menu-btn" id="menuBtn">&#9776;</button>
+  <span class="logo">SQL Exerciser</span>
+  <div class="progress-bar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">0/0</span>
+  </div>
+</div>
+
+<!-- App layout -->
+<div class="app">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main" id="mainContent">
+    <div class="welcome" id="welcome">
+      <div>
+        <p>Select an exercise from the sidebar to begin.</p>
+        <p style="font-size:13px">Or press the menu button on mobile.</p>
+      </div>
+    </div>
+
+    <!-- Tabs + exercise content (hidden until exercise selected) -->
+    <div class="tabs" id="tabs" style="display:none">
+      <button class="tab-btn active" data-tab="lesson">Lesson</button>
+      <button class="tab-btn" data-tab="exercise">Exercise</button>
+      <span class="exercise-title" id="exerciseTitle"></span>
+    </div>
+
+    <div class="tab-content" id="tabContent" style="display:none">
+      <!-- Lesson tab -->
+      <div class="tab-pane active" id="paneLesson">
+        <div class="lesson-pane" id="lessonContent">
+          <p class="output-info">Loading lesson...</p>
+        </div>
+      </div>
+
+      <!-- Exercise tab -->
+      <div class="tab-pane" id="paneExercise">
+        <div class="exercise-pane">
+          <div class="editor-container" id="editorContainer">
+            <textarea id="editorTextarea"></textarea>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-run" id="btnRun">&#9654; Run Tests <span class="run-shortcut">Ctrl+Enter</span></button>
+            <button class="btn btn-hint" id="btnHint">Hint</button>
+            <button class="btn btn-next" id="btnNext" style="display:none">Next &#8594;</button>
+            <button class="btn btn-reset" id="btnReset">Reset</button>
+          </div>
+          <div id="hintBox"></div>
+          <div class="output-panel" id="outputPanel"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- CDN: marked.js for markdown rendering -->
+<script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+<!-- CodeMirror 5 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/sql/sql.min.js"></script>
+
+<script>
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+let currentExercise = null;
+let editor = null;
+let hintLevel = {};
+let chaptersData = [];
+
+// ---------------------------------------------------------------------------
+// DOM refs
+// ---------------------------------------------------------------------------
+const sidebar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menuBtn");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+const welcome = document.getElementById("welcome");
+const tabs = document.getElementById("tabs");
+const tabContent = document.getElementById("tabContent");
+const exerciseTitle = document.getElementById("exerciseTitle");
+const lessonContent = document.getElementById("lessonContent");
+const editorContainer = document.getElementById("editorContainer");
+const outputPanel = document.getElementById("outputPanel");
+const hintBox = document.getElementById("hintBox");
+const btnRun = document.getElementById("btnRun");
+const btnNext = document.getElementById("btnNext");
+const btnHint = document.getElementById("btnHint");
+const btnReset = document.getElementById("btnReset");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+// ---------------------------------------------------------------------------
+// CodeMirror init
+// ---------------------------------------------------------------------------
+editor = CodeMirror.fromTextArea(document.getElementById("editorTextarea"), {
+  mode: "text/x-sql",
+  theme: "material-darker",
+  lineNumbers: true,
+  indentUnit: 2,
+  tabSize: 2,
+  indentWithTabs: false,
+  lineWrapping: false,
+  matchBrackets: true,
+  autoCloseBrackets: true,
+  extraKeys: {
+    "Ctrl-Enter": function() { runTests(); },
+    "Cmd-Enter": function() { runTests(); },
+    "Tab": function(cm) {
+      if (cm.somethingSelected()) {
+        cm.indentSelection("add");
+      } else {
+        cm.replaceSelection("  ", "end");
+      }
+    },
+  },
+});
+
+// ---------------------------------------------------------------------------
+// Mobile sidebar toggle
+// ---------------------------------------------------------------------------
+menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+sidebarOverlay.addEventListener("click", () => sidebar.classList.remove("open"));
+
+// ---------------------------------------------------------------------------
+// Tabs
+// ---------------------------------------------------------------------------
+tabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+  tabs.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.getElementById("paneLesson").classList.toggle("active", tab === "lesson");
+  document.getElementById("paneExercise").classList.toggle("active", tab === "exercise");
+  if (tab === "exercise" && editor) {
+    setTimeout(() => editor.refresh(), 10);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Progress bar
+// ---------------------------------------------------------------------------
+function updateProgress(completed, total) {
+  const pct = total > 0 ? (completed / total * 100) : 0;
+  progressFill.style.width = pct + "%";
+  progressText.textContent = completed + "/" + total;
+}
+
+// ---------------------------------------------------------------------------
+// Sidebar
+// ---------------------------------------------------------------------------
+async function loadSidebar() {
+  const res = await fetch("/api/exercises");
+  const data = await res.json();
+  chaptersData = data.chapters;
+  updateProgress(data.completed, data.total);
+  renderSidebar();
+}
+
+function renderSidebar() {
+  let html = "";
+  for (const ch of chaptersData) {
+    html += `<div class="chapter-group">`;
+    html += `<div class="chapter-header" data-chapter="${ch.id}">`;
+    html += `<span class="arrow">&#9660;</span> ${ch.title}`;
+    html += `</div><div class="chapter-exercises">`;
+    for (const ex of ch.exercises) {
+      const active = currentExercise && currentExercise.name === ex.name ? " active" : "";
+      const checkClass = ex.completed ? "done" : "pending";
+      const checkIcon = ex.completed ? "&#10003;" : "&#9675;";
+      html += `<div class="exercise-item${active}" data-name="${ex.name}">`;
+      html += `<span class="check ${checkClass}">${checkIcon}</span>`;
+      html += `<span>${ex.name.replace(/^ex\d+_/, "").replaceAll("_", " ")}</span>`;
+      html += `</div>`;
+    }
+    html += `</div></div>`;
+  }
+  sidebar.innerHTML = html;
+
+  // Chapter collapse toggle
+  sidebar.querySelectorAll(".chapter-header").forEach(h => {
+    h.addEventListener("click", () => h.classList.toggle("collapsed"));
+  });
+
+  // Exercise click
+  sidebar.querySelectorAll(".exercise-item").forEach(item => {
+    item.addEventListener("click", () => {
+      selectExercise(item.dataset.name);
+      sidebar.classList.remove("open");
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Select exercise
+// ---------------------------------------------------------------------------
+async function selectExercise(name) {
+  const res = await fetch(`/api/exercise/${name}`);
+  if (!res.ok) return;
+  currentExercise = await res.json();
+
+  welcome.style.display = "none";
+  tabs.style.display = "flex";
+  tabContent.style.display = "flex";
+
+  exerciseTitle.textContent = `${currentExercise.name} — ${currentExercise.title}`;
+
+  loadLesson(currentExercise.chapter_id);
+
+  editor.setValue(currentExercise.code);
+  editor.clearHistory();
+
+  outputPanel.innerHTML = "";
+  hintBox.innerHTML = "";
+  btnNext.style.display = currentExercise.completed ? "inline-flex" : "none";
+
+  renderSidebar();
+
+  tabs.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "exercise"));
+  document.getElementById("paneLesson").classList.remove("active");
+  document.getElementById("paneExercise").classList.add("active");
+
+  setTimeout(() => editor.refresh(), 20);
+}
+
+// ---------------------------------------------------------------------------
+// Lesson
+// ---------------------------------------------------------------------------
+const lessonCache = {};
+
+async function loadLesson(chapterId) {
+  if (lessonCache[chapterId]) {
+    lessonContent.innerHTML = lessonCache[chapterId];
+    return;
+  }
+  lessonContent.innerHTML = '<p class="output-info">Loading lesson...</p>';
+  const res = await fetch(`/api/lesson/${chapterId}`);
+  if (!res.ok) { lessonContent.innerHTML = '<p class="output-info">Lesson not available.</p>'; return; }
+  const data = await res.json();
+  const html = marked.parse(data.markdown);
+  lessonCache[chapterId] = html;
+  lessonContent.innerHTML = html;
+}
+
+// ---------------------------------------------------------------------------
+// Run tests
+// ---------------------------------------------------------------------------
+let running = false;
+
+async function runTests() {
+  if (!currentExercise || running) return;
+  running = true;
+  btnRun.disabled = true;
+  btnRun.innerHTML = '<span class="spinner"></span> Running...';
+  outputPanel.innerHTML = '<span class="output-info">Running tests...</span>';
+  hintBox.innerHTML = "";
+
+  const code = editor.getValue();
+
+  try {
+    const res = await fetch(`/api/exercise/${currentExercise.name}/run`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code}),
+    });
+    const data = await res.json();
+
+    updateProgress(data.completed, data.total);
+
+    let html = "";
+
+    if (data.todos && data.todos.length > 0) {
+      for (const t of data.todos) {
+        html += `<div class="output-todo">&#9888; Line ${t.line}: ${escapeHtml(t.text)}</div>`;
+      }
+    }
+
+    if (data.passed) {
+      html += `<div class="output-pass">&#10003; PASS — ${escapeHtml(currentExercise.title)}</div>`;
+      btnNext.style.display = currentExercise.next ? "inline-flex" : "none";
+      for (const ch of chaptersData) {
+        for (const ex of ch.exercises) {
+          if (ex.name === currentExercise.name) ex.completed = true;
+        }
+      }
+      renderSidebar();
+    } else {
+      html += `<div class="output-fail">&#10007; FAIL — ${escapeHtml(currentExercise.title)}</div>`;
+      for (const err of data.errors) {
+        const testLabel = err.test ? `${err.test}: ` : "";
+        html += `<div class="output-error">${escapeHtml(testLabel)}${escapeHtml(err.detail)}</div>`;
+      }
+      btnNext.style.display = "none";
+    }
+
+    outputPanel.innerHTML = html;
+  } catch (err) {
+    outputPanel.innerHTML = `<div class="output-fail">Error: ${escapeHtml(err.message)}</div>`;
+  }
+
+  running = false;
+  btnRun.disabled = false;
+  btnRun.innerHTML = '&#9654; Run Tests <span class="run-shortcut">Ctrl+Enter</span>';
+}
+
+// ---------------------------------------------------------------------------
+// Hint
+// ---------------------------------------------------------------------------
+btnHint.addEventListener("click", () => {
+  if (!currentExercise) return;
+  const name = currentExercise.name;
+  const hints = currentExercise.hints || [];
+  if (hints.length === 0) { hintBox.innerHTML = '<div class="hint-box">No hints available.</div>'; return; }
+
+  const level = hintLevel[name] || 0;
+  const idx = Math.min(level, hints.length - 1);
+  const showing = idx + 1;
+
+  let html = `<div class="hint-box"><strong>Hint ${showing}/${hints.length}:</strong> ${escapeHtml(hints[idx])}`;
+  if (showing < hints.length) {
+    html += `<br><span style="opacity:0.7;font-size:12px">Click Hint again for next hint (${showing + 1}/${hints.length})</span>`;
+  }
+  html += `</div>`;
+  hintBox.innerHTML = html;
+
+  hintLevel[name] = level + 1;
+});
+
+// ---------------------------------------------------------------------------
+// Next
+// ---------------------------------------------------------------------------
+btnNext.addEventListener("click", () => {
+  if (currentExercise && currentExercise.next) {
+    selectExercise(currentExercise.next);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Reset exercise progress
+// ---------------------------------------------------------------------------
+btnReset.addEventListener("click", async () => {
+  if (!currentExercise) return;
+  if (!confirm(`Reset progress for ${currentExercise.name}?`)) return;
+
+  const res = await fetch("/api/progress/reset", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({name: currentExercise.name}),
+  });
+  const data = await res.json();
+  updateProgress(data.completed, data.total);
+
+  for (const ch of chaptersData) {
+    for (const ex of ch.exercises) {
+      if (ex.name === currentExercise.name) ex.completed = false;
+    }
+  }
+  renderSidebar();
+
+  btnNext.style.display = "none";
+  outputPanel.innerHTML = '<span class="output-info">Progress reset.</span>';
+});
+
+// ---------------------------------------------------------------------------
+// Run button
+// ---------------------------------------------------------------------------
+btnRun.addEventListener("click", runTests);
+
+// ---------------------------------------------------------------------------
+// Util
+// ---------------------------------------------------------------------------
+function escapeHtml(str) {
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+// ---------------------------------------------------------------------------
+// Init
+// ---------------------------------------------------------------------------
+loadSidebar();
+
+</script>
+</body>
+</html>
